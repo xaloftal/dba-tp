@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Query Profile Graph for Query</title>
+        <link rel="stylesheet" href="https://unpkg.com/treeflex/dist/css/treeflex.css">
+
+        <style>
+
+.styled-table {
+        border-collapse: collapse;
+        margin: 25px 0;
+        font-size: 0.9em;
+        font-family: sans-serif;
+        min-width: 400px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+.styled-table thead tr {
+        background-color: #009879;
+        color: #ffffff;
+        text-align: left;
+}
+.styled-table th,
+.styled-table td {
+        padding: 12px 15px;
+}
+.styled-table tbody tr {
+        border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+        border-bottom: 2px solid #009879;
+}
+
+.node-body {
+        font-size:15px;
+}
+.tf-nc {
+        position: relative;
+        width: 180px;
+        text-align: center;
+        background-color: #fff100;
+}
+.custom-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 0px;
+  border-radius: 1px;
+
+  /* Positioning */
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+
+  /* Tooltip Arrow */
+  width: 400px;
+}
+
+.custom-tooltip:hover .tooltip-text {
+  visibility: visible;
+}
+
+</style>
+
+        </style>
+</head>
+<body>
+        <div id="meta-info"></div>
+        <div class="chart" id="query-profile">
+
+        <table class="styled-table">
+                <thead>
+                        <tr>
+                                <th>Phase</th>
+                                <th>Time</th>
+                                <th>Percentage</th>
+                        </tr>
+                </thead><tbody>
+        <tr>
+                        <td><b>TOTAL TIME</b></td>
+            <td>2.288643759</td>
+            <td>100.0%</td>
+    </tr>
+
+        <tr>
+                        <td><b>Execution Time</b></td>
+            <td>17.89407172</td>
+            <td>781.86%</td>
+    </tr>
+
+        <tr>
+                        <td>TABLE_SCAN</td>
+            <td>16.142580608</td>
+            <td>705.33%</td>
+    </tr>
+
+        <tr>
+                        <td>HASH_JOIN</td>
+            <td>1.6397512530000014</td>
+            <td>71.647%</td>
+    </tr>
+
+        <tr>
+                        <td>HASH_GROUP_BY</td>
+            <td>0.08182863799999997</td>
+            <td>3.5754%</td>
+    </tr>
+
+        <tr>
+                        <td>PROJECTION</td>
+            <td>0.026515203999999997</td>
+            <td>1.1585%</td>
+    </tr>
+
+        <tr>
+                        <td>FILTER</td>
+            <td>0.0026739249999999997</td>
+            <td>0.1168%</td>
+    </tr>
+
+        <tr>
+                        <td>TOP_N</td>
+            <td>0.000722092</td>
+            <td>0.0315%</td>
+    </tr>
+</tbody></table>
+        </div>
+        <div class="tf-tree tf-gap-sm">
+ <ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text"> Projections: ['#0', '#1', '#2'] <br> </span><p>cardinality: 25</p><p>estimate: 1</p><p>width: 40 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>TOP N</b> </p><p>time: 0.0007 seconds</p><span class="tooltip-text"> Top: 25 <br>Order By: #3 DESC <br> </span><p>cardinality: 25</p><p>estimate: 0</p><p>width: 48 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0001 seconds</p><span class="tooltip-text"> Projections: ['__decompress_bigint(#0, 1)', '#1', '#2', '#3'] <br> </span><p>cardinality: 115198</p><p>estimate: 1</p><p>width: 48 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff8f9;"><div class="node-body"><p><b>HASH GROUP BY</b> </p><p>time: 0.0818 seconds</p><span class="tooltip-text"> Groups: ['#0', '#1', '#2'] <br>Aggregates: count_star() <br> </span><p>cardinality: 115198</p><p>estimate: 1</p><p>width: 44 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0228 seconds</p><span class="tooltip-text"> Projections: ['id', "((owner || '/') || name)", 'description'] <br> </span><p>cardinality: 195959</p><p>estimate: 1</p><p>width: 36 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0028 seconds</p><span class="tooltip-text"> Projections: ['__compress_uinteger(#3, 1)', '#0', '#1', '#2'] <br> </span><p>cardinality: 195959</p><p>estimate: 1</p><p>width: 52 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0008 seconds</p><span class="tooltip-text"> Projections: ['#0', '#1', '#2', '#3'] <br> </span><p>cardinality: 195959</p><p>estimate: 1</p><p>width: 56 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>FILTER</b> </p><p>time: 0.0027 seconds</p><span class="tooltip-text"> Expression: (NOT SUBQUERY) <br> </span><p>cardinality: 195959</p><p>estimate: 1</p><p>width: 57 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>HASH JOIN</b> </p><p>time: 0.0071 seconds</p><span class="tooltip-text"> Join Type: MARK <br>Conditions: repository_id = #0 <br> </span><p>cardinality: 276771</p><p>estimate: 0</p><p>width: 57 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff8f9;"><div class="node-body"><p><b>HASH JOIN</b> </p><p>time: 0.1071 seconds</p><span class="tooltip-text"> Join Type: INNER <br>Conditions: id = repository_id <br> </span><p>cardinality: 276771</p><p>estimate: 0</p><p>width: 56 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ffc1e0;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 4.3903 seconds</p><span class="tooltip-text"> Table: repository <br>Type: Sequential Scan <br>Projections: ['id', 'owner', 'name', 'description'] <br>Filters: id<=3979599 <br> </span><p>cardinality: 3979421</p><p>estimate: 3979646</p><p>width: 56 bytes</p></div></span></li><li><span class="tf-nc custom-tooltip" style="background-color: #ffe8f2;"><div class="node-body"><p><b>HASH JOIN</b> </p><p>time: 1.3554 seconds</p><span class="tooltip-text"> Join Type: INNER <br>Conditions: username = username <br> </span><p>cardinality: 276771</p><p>estimate: 0</p><p>width: 48 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ffdcec;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 2.3251 seconds</p><span class="tooltip-text"> Table: star <br>Type: Sequential Scan <br>Projections: ['username', 'repository_id'] <br> </span><p>cardinality: 44981081</p><p>estimate: 44984971</p><p>width: 24 bytes</p></div></span></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff7f9;"><div class="node-body"><p><b>HASH JOIN</b> </p><p>time: 0.1698 seconds</p><span class="tooltip-text"> Join Type: INNER <br>Conditions: ['repository_id = repository_id', 'username != username'] <br> </span><p>cardinality: 80570</p><p>estimate: 0</p><p>width: 40 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ffebf3;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 1.1172 seconds</p><span class="tooltip-text"> Table: star <br>Type: Sequential Scan <br>Projections: ['repository_id', 'username'] <br> </span><p>cardinality: 18098137</p><p>estimate: 44984971</p><p>width: 24 bytes</p></div></span></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>HASH JOIN</b> </p><p>time: 0.0005 seconds</p><span class="tooltip-text"> Join Type: INNER <br>Conditions: username = username <br> </span><p>cardinality: 5</p><p>estimate: 0</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ffedf4;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 1.0113 seconds</p><span class="tooltip-text"> Table: users <br>Type: Sequential Scan <br>Projections: username <br>Filters: username='christopherharmon25' <br> </span><p>cardinality: 1</p><p>estimate: 3</p><p>width: 16 bytes</p></div></span></li><li><span class="tf-nc custom-tooltip" style="background-color: #ffe1ee;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 1.9123 seconds</p><span class="tooltip-text"> Table: star <br>Type: Sequential Scan <br>Projections: ['username', 'repository_id'] <br>Filters: username='christopherharmon25' <br> </span><p>cardinality: 5</p><p>estimate: 1</p><p>width: 24 bytes</p></div></span></li></ul></li></ul></li></ul></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #ffb4da;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 5.3864 seconds</p><span class="tooltip-text"> Table: star <br>Type: Sequential Scan <br>Projections: repository_id <br>Filters: username='christopherharmon25' <br> </span><p>cardinality: 5</p><p>estimate: 1</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul> </div>
+</body>
+</html>

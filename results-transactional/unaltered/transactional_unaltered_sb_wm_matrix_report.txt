@@ -1,0 +1,151 @@
+Ficheiro lido: results/transactional_unaltered_sb_wm_matrix.csv
+Total de runs: 9
+Runs válidos: 9
+Runs falhados: 0
+
+================================================================================
+RESUMO DAS MÉTRICAS PRINCIPAIS (agrupado por shared_buffers e work_mem)
+================================================================================
+
+shared_buffers  work_mem_mb  num_runs  throughput_txn_s_mean  response_time_ms_mean  abort_rate_percent_mean
+         128MB            4         1                 83.222                192.615                      0.0
+         128MB           16         1                 81.967                195.436                      0.0
+         128MB           32         1                 78.839                202.587                      0.0
+           1GB            4         1                 99.605                160.596                      0.0
+           1GB           16         1                104.505                153.949                      0.0
+           1GB           32         1                101.350                157.610                      0.0
+         512MB            4         1                 85.211                187.644                      0.0
+         512MB           16         1                 84.928                187.631                      0.0
+         512MB           32         1                 84.728                189.447                      0.0
+
+================================================================================
+MELHOR CONFIGURAÇÃO (maior throughput médio)
+================================================================================
+shared_buffers: 1GB
+work_mem: 16 MB
+Throughput: 104.505 txn/s
+Response Time: 153.949 ms
+Abort Rate: 0.000%
+
+================================================================================
+PIOR CONFIGURAÇÃO (menor throughput médio)
+================================================================================
+shared_buffers: 128MB
+work_mem: 32 MB
+Throughput: 78.839 txn/s
+Response Time: 202.587 ms
+Abort Rate: 0.000%
+
+
+================================================================================
+ANÁLISE POR TIPO DE TRANSAÇÃO (tempo médio em ms)
+================================================================================
+
+Config: sb=128MB, wm=4MB
+  CreateRepository: 1.691 ms
+  StarRepository: 2.294 ms
+  CreateCommit: 2.955 ms
+  CreateTicket: 2.511 ms
+  CloseTicket: 2.436 ms
+  GetRepositoryInfo: 15.639 ms
+  GetRepositoriesByLanguage: 1299.259 ms
+  GetUserInfo: 1685.440 ms
+  GetTicketInfo: 1.215 ms
+  SearchRepositories: 811.752 ms
+
+Config: sb=128MB, wm=16MB
+  CreateRepository: 1.995 ms
+  StarRepository: 2.241 ms
+  CreateCommit: 2.926 ms
+  CreateTicket: 2.465 ms
+  CloseTicket: 2.382 ms
+  GetRepositoryInfo: 14.606 ms
+  GetRepositoriesByLanguage: 1379.474 ms
+  GetUserInfo: 1664.639 ms
+  GetTicketInfo: 1.210 ms
+  SearchRepositories: 886.758 ms
+
+Config: sb=128MB, wm=32MB
+  CreateRepository: 2.030 ms
+  StarRepository: 2.174 ms
+  CreateCommit: 2.942 ms
+  CreateTicket: 2.491 ms
+  CloseTicket: 2.458 ms
+  GetRepositoryInfo: 15.689 ms
+  GetRepositoriesByLanguage: 1317.795 ms
+  GetUserInfo: 1687.349 ms
+  GetTicketInfo: 1.145 ms
+  SearchRepositories: 838.015 ms
+
+Config: sb=1GB, wm=4MB
+  CreateRepository: 1.515 ms
+  StarRepository: 2.080 ms
+  CreateCommit: 2.571 ms
+  CreateTicket: 2.249 ms
+  CloseTicket: 2.259 ms
+  GetRepositoryInfo: 12.792 ms
+  GetRepositoriesByLanguage: 991.448 ms
+  GetUserInfo: 966.409 ms
+  GetTicketInfo: 1.075 ms
+  SearchRepositories: 1045.726 ms
+
+Config: sb=1GB, wm=16MB
+  CreateRepository: 1.389 ms
+  StarRepository: 1.987 ms
+  CreateCommit: 2.493 ms
+  CreateTicket: 2.195 ms
+  CloseTicket: 2.323 ms
+  GetRepositoryInfo: 8.941 ms
+  GetRepositoriesByLanguage: 1029.553 ms
+  GetUserInfo: 997.591 ms
+  GetTicketInfo: 1.090 ms
+  SearchRepositories: 1013.644 ms
+
+Config: sb=1GB, wm=32MB
+  CreateRepository: 1.356 ms
+  StarRepository: 2.026 ms
+  CreateCommit: 2.470 ms
+  CreateTicket: 2.056 ms
+  CloseTicket: 2.299 ms
+  GetRepositoryInfo: 9.029 ms
+  GetRepositoriesByLanguage: 1006.229 ms
+  GetUserInfo: 993.485 ms
+  GetTicketInfo: 0.944 ms
+  SearchRepositories: 1036.965 ms
+
+Config: sb=512MB, wm=4MB
+  CreateRepository: 1.873 ms
+  StarRepository: 2.505 ms
+  CreateCommit: 3.125 ms
+  CreateTicket: 2.540 ms
+  CloseTicket: 2.723 ms
+  GetRepositoryInfo: 12.939 ms
+  GetRepositoriesByLanguage: 1119.463 ms
+  GetUserInfo: 1722.558 ms
+  GetTicketInfo: 1.275 ms
+  SearchRepositories: 919.369 ms
+
+Config: sb=512MB, wm=16MB
+  CreateRepository: 1.911 ms
+  StarRepository: 2.241 ms
+  CreateCommit: 2.746 ms
+  CreateTicket: 2.431 ms
+  CloseTicket: 2.461 ms
+  GetRepositoryInfo: 6.613 ms
+  GetRepositoriesByLanguage: 1187.210 ms
+  GetUserInfo: 1670.844 ms
+  GetTicketInfo: 1.186 ms
+  SearchRepositories: 810.307 ms
+
+Config: sb=512MB, wm=32MB
+  CreateRepository: 1.889 ms
+  StarRepository: 2.021 ms
+  CreateCommit: 2.578 ms
+  CreateTicket: 2.244 ms
+  CloseTicket: 2.341 ms
+  GetRepositoryInfo: 9.856 ms
+  GetRepositoriesByLanguage: 1131.818 ms
+  GetUserInfo: 1637.129 ms
+  GetTicketInfo: 1.020 ms
+  SearchRepositories: 963.363 ms
+

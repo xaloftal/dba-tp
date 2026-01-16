@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Query Profile Graph for Query</title>
+        <link rel="stylesheet" href="https://unpkg.com/treeflex/dist/css/treeflex.css">
+
+        <style>
+
+.styled-table {
+        border-collapse: collapse;
+        margin: 25px 0;
+        font-size: 0.9em;
+        font-family: sans-serif;
+        min-width: 400px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+.styled-table thead tr {
+        background-color: #009879;
+        color: #ffffff;
+        text-align: left;
+}
+.styled-table th,
+.styled-table td {
+        padding: 12px 15px;
+}
+.styled-table tbody tr {
+        border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+        background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+        border-bottom: 2px solid #009879;
+}
+
+.node-body {
+        font-size:15px;
+}
+.tf-nc {
+        position: relative;
+        width: 180px;
+        text-align: center;
+        background-color: #fff100;
+}
+.custom-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 0px;
+  border-radius: 1px;
+
+  /* Positioning */
+  position: absolute;
+  z-index: 1;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+
+  /* Tooltip Arrow */
+  width: 400px;
+}
+
+.custom-tooltip:hover .tooltip-text {
+  visibility: visible;
+}
+
+</style>
+
+        </style>
+</head>
+<body>
+        <div id="meta-info"></div>
+        <div class="chart" id="query-profile">
+
+        <table class="styled-table">
+                <thead>
+                        <tr>
+                                <th>Phase</th>
+                                <th>Time</th>
+                                <th>Percentage</th>
+                        </tr>
+                </thead><tbody>
+        <tr>
+                        <td><b>TOTAL TIME</b></td>
+            <td>1.03472796</td>
+            <td>100.0%</td>
+    </tr>
+
+        <tr>
+                        <td><b>Execution Time</b></td>
+            <td>7.9775728249999975</td>
+            <td>770.98%</td>
+    </tr>
+
+        <tr>
+                        <td>HASH_GROUP_BY</td>
+            <td>3.8709309619999983</td>
+            <td>374.10%</td>
+    </tr>
+
+        <tr>
+                        <td>PROJECTION</td>
+            <td>3.2319923149999985</td>
+            <td>312.35%</td>
+    </tr>
+
+        <tr>
+                        <td>TABLE_SCAN</td>
+            <td>0.762013952</td>
+            <td>73.643%</td>
+    </tr>
+
+        <tr>
+                        <td>ORDER_BY</td>
+            <td>0.11263559599999998</td>
+            <td>10.885%</td>
+    </tr>
+
+        <tr>
+                        <td>UNION</td>
+            <td>0.0</td>
+            <td>0.0%</td>
+    </tr>
+</tbody></table>
+        </div>
+        <div class="tf-tree tf-gap-sm">
+ <ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0080 seconds</p><span class="tooltip-text"> Projections: ['#0', '__decompress_string(#1)', '#2'] <br> </span><p>cardinality: 630929</p><p>estimate: 1</p><p>width: 32 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff6f8;"><div class="node-body"><p><b>ORDER BY</b> </p><p>time: 0.1126 seconds</p><span class="tooltip-text"> Order By: ['interval ASC', 'event ASC'] <br> </span><p>cardinality: 630929</p><p>estimate: 0</p><p>width: 32 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0122 seconds</p><span class="tooltip-text"> Projections: ['#0', '__compress_string_uhugeint(#1)', '#2'] <br> </span><p>cardinality: 630929</p><p>estimate: 1</p><p>width: 32 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0098 seconds</p><span class="tooltip-text"> Projections: ['#0', '__decompress_string(#1)', '#2'] <br> </span><p>cardinality: 630929</p><p>estimate: 1</p><p>width: 32 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ff8ac8;"><div class="node-body"><p><b>HASH GROUP BY</b> </p><p>time: 3.8709 seconds</p><span class="tooltip-text"> Groups: ['#0', '#1'] <br>Aggregates: count_star() <br> </span><p>cardinality: 630929</p><p>estimate: 1</p><p>width: 32 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #ff9ed1;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 3.1601 seconds</p><span class="tooltip-text"> Projections: ['interval', 'event'] <br> </span><p>cardinality: 81493235</p><p>estimate: 26792924</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0205 seconds</p><span class="tooltip-text"> Projections: ['__compress_string_uhugeint(#0)', '#1'] <br> </span><p>cardinality: 81493235</p><p>estimate: 26792924</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fffafa;"><div class="node-body"><p><b>UNION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text">  </span></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fffafa;"><div class="node-body"><p><b>UNION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text">  </span></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fffafa;"><div class="node-body"><p><b>UNION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text">  </span></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fffafa;"><div class="node-body"><p><b>UNION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text">  </span></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fffafa;"><div class="node-body"><p><b>UNION</b> </p><p>time: 0.0000 seconds</p><span class="tooltip-text">  </span></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0069 seconds</p><span class="tooltip-text"> Projections: ['event', 'date'] <br> </span><p>cardinality: 31616278</p><p>estimate: 9000000</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff3f7;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.2133 seconds</p><span class="tooltip-text"> Table: commit <br>Type: Sequential Scan <br>Projections: created_at <br>Filters: created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP <br> </span><p>cardinality: 31616278</p><p>estimate: 9000000</p><p>width: 8 bytes</p></div></span></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0025 seconds</p><span class="tooltip-text"> Projections: ["'ticket_opened'", 'opened_at'] <br> </span><p>cardinality: 7033814</p><p>estimate: 2000000</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff8f9;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.0408 seconds</p><span class="tooltip-text"> Table: ticket <br>Type: Sequential Scan <br>Projections: opened_at <br>Filters: opened_at>='2022-01-01 00:00:00'::TIMESTAMP AND opened_at<='2025-01-01 00:00:00'::TIMESTAMP <br> </span><p>cardinality: 7033814</p><p>estimate: 2000000</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0041 seconds</p><span class="tooltip-text"> Projections: ["'ticket_closed'", 'closed_at'] <br> </span><p>cardinality: 6449997</p><p>estimate: 2000000</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff4f7;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.2028 seconds</p><span class="tooltip-text"> Table: ticket <br>Type: Sequential Scan <br>Projections: closed_at <br>Filters: closed_at>='2022-01-01 00:00:00'::TIMESTAMP AND closed_at<='2025-01-01 00:00:00'::TIMESTAMP AND (closed_at IS NOT NULL) <br> </span><p>cardinality: 6449997</p><p>estimate: 2000000</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0003 seconds</p><span class="tooltip-text"> Projections: ["'repository'", 'created_at'] <br> </span><p>cardinality: 981141</p><p>estimate: 795929</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.0223 seconds</p><span class="tooltip-text"> Table: repository <br>Type: Sequential Scan <br>Projections: created_at <br>Filters: created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP <br> </span><p>cardinality: 981141</p><p>estimate: 795929</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0009 seconds</p><span class="tooltip-text"> Projections: ["'user'", 'created_at'] <br> </span><p>cardinality: 3797507</p><p>estimate: 4000001</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff7f8;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.0907 seconds</p><span class="tooltip-text"> Table: users <br>Type: Sequential Scan <br>Projections: created_at <br>Filters: created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP <br> </span><p>cardinality: 3797507</p><p>estimate: 4000001</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li><li><span class="tf-nc custom-tooltip" style="background-color: #fff9f9;"><div class="node-body"><p><b>PROJECTION</b> </p><p>time: 0.0068 seconds</p><span class="tooltip-text"> Projections: ["'star'", 'starred_at'] <br> </span><p>cardinality: 31614498</p><p>estimate: 8996994</p><p>width: 24 bytes</p></div></span><ul><li><span class="tf-nc custom-tooltip" style="background-color: #fff4f7;"><div class="node-body"><p><b>TABLE SCAN</b> </p><p>time: 0.1921 seconds</p><span class="tooltip-text"> Table: star <br>Type: Sequential Scan <br>Projections: starred_at <br>Filters: starred_at>='2022-01-01 00:00:00'::TIMESTAMP AND starred_at<='2025-01-01 00:00:00'::TIMESTAMP <br> </span><p>cardinality: 31614498</p><p>estimate: 8996994</p><p>width: 8 bytes</p></div></span></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul></li></ul> </div>
+</body>
+</html>

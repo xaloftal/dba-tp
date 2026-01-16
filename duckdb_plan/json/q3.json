@@ -1,0 +1,512 @@
+{
+    "total_bytes_written": 0,
+    "total_bytes_read": 0,
+    "rows_returned": 630929,
+    "latency": 1.03472796,
+    "result_set_size": 20189728,
+    "query_name": "SELECT time_bucket(interval '15 minutes', date, '2009-01-01'::timestamp) AS interval, event, count(*) AS count\nFROM (\n    SELECT 'commit' AS event, created_at AS date\n    FROM commit\n    UNION ALL\n    SELECT 'ticket_opened', opened_at\n    FROM ticket\n    UNION ALL\n    SELECT 'ticket_closed', closed_at\n    FROM ticket\n    WHERE closed_at IS NOT NULL\n    UNION ALL\n    SELECT 'repository', created_at\n    FROM repository\n    UNION ALL\n    SELECT 'user', created_at\n    FROM users\n    UNION ALL\n    SELECT 'star', starred_at\n    FROM star\n)\nWHERE date BETWEEN '2022-01-01' AND '2025-01-01'\nGROUP BY 1, 2\nORDER BY 1, 2;",
+    "blocked_thread_time": 0.0,
+    "system_peak_buffer_memory": 697827328,
+    "system_peak_temp_dir_size": 0,
+    "cpu_time": 7.977572824999997,
+    "extra_info": {},
+    "cumulative_cardinality": 590330968,
+    "cumulative_rows_scanned": 1071716992,
+    "children": [
+        {
+            "total_bytes_written": 0,
+            "total_bytes_read": 0,
+            "result_set_size": 20189728,
+            "operator_name": "PROJECTION",
+            "cpu_time": 7.977572824999997,
+            "extra_info": {
+                "Projections": [
+                    "#0",
+                    "__internal_decompress_string(#1)",
+                    "#2"
+                ],
+                "Estimated Cardinality": "1"
+            },
+            "cumulative_cardinality": 590330968,
+            "operator_type": "PROJECTION",
+            "operator_cardinality": 630929,
+            "cumulative_rows_scanned": 1071716992,
+            "operator_rows_scanned": 0,
+            "operator_timing": 0.007978344999999998,
+            "children": [
+                {
+                    "total_bytes_written": 0,
+                    "total_bytes_read": 0,
+                    "result_set_size": 20189728,
+                    "operator_name": "ORDER_BY",
+                    "cpu_time": 7.969594479999997,
+                    "extra_info": {
+                        "Order By": [
+                            "interval ASC",
+                            "event ASC"
+                        ]
+                    },
+                    "cumulative_cardinality": 589700039,
+                    "operator_type": "ORDER_BY",
+                    "operator_cardinality": 630929,
+                    "cumulative_rows_scanned": 1071716992,
+                    "operator_rows_scanned": 0,
+                    "operator_timing": 0.11263559599999998,
+                    "children": [
+                        {
+                            "total_bytes_written": 0,
+                            "total_bytes_read": 0,
+                            "result_set_size": 20189728,
+                            "operator_name": "PROJECTION",
+                            "cpu_time": 7.856958883999997,
+                            "extra_info": {
+                                "Projections": [
+                                    "#0",
+                                    "__internal_compress_string_uhugeint(#1)",
+                                    "#2"
+                                ],
+                                "Estimated Cardinality": "1"
+                            },
+                            "cumulative_cardinality": 589069110,
+                            "operator_type": "PROJECTION",
+                            "operator_cardinality": 630929,
+                            "cumulative_rows_scanned": 1071716992,
+                            "operator_rows_scanned": 0,
+                            "operator_timing": 0.012160972,
+                            "children": [
+                                {
+                                    "total_bytes_written": 0,
+                                    "total_bytes_read": 0,
+                                    "result_set_size": 20189728,
+                                    "operator_name": "PROJECTION",
+                                    "cpu_time": 7.844797911999997,
+                                    "extra_info": {
+                                        "Projections": [
+                                            "#0",
+                                            "__internal_decompress_string(#1)",
+                                            "#2"
+                                        ],
+                                        "Estimated Cardinality": "1"
+                                    },
+                                    "cumulative_cardinality": 588438181,
+                                    "operator_type": "PROJECTION",
+                                    "operator_cardinality": 630929,
+                                    "cumulative_rows_scanned": 1071716992,
+                                    "operator_rows_scanned": 0,
+                                    "operator_timing": 0.009789524999999999,
+                                    "children": [
+                                        {
+                                            "total_bytes_written": 0,
+                                            "total_bytes_read": 0,
+                                            "result_set_size": 20189728,
+                                            "operator_name": "HASH_GROUP_BY",
+                                            "cpu_time": 7.835008386999997,
+                                            "extra_info": {
+                                                "Groups": [
+                                                    "#0",
+                                                    "#1"
+                                                ],
+                                                "Aggregates": "count_star()",
+                                                "Estimated Cardinality": "1"
+                                            },
+                                            "cumulative_cardinality": 587807252,
+                                            "operator_type": "HASH_GROUP_BY",
+                                            "operator_cardinality": 630929,
+                                            "cumulative_rows_scanned": 1071716992,
+                                            "operator_rows_scanned": 0,
+                                            "operator_timing": 3.8709309619999983,
+                                            "children": [
+                                                {
+                                                    "total_bytes_written": 0,
+                                                    "total_bytes_read": 0,
+                                                    "result_set_size": 1955837640,
+                                                    "operator_name": "PROJECTION",
+                                                    "cpu_time": 3.9640774249999984,
+                                                    "extra_info": {
+                                                        "Projections": [
+                                                            "interval",
+                                                            "event"
+                                                        ],
+                                                        "Estimated Cardinality": "26792924"
+                                                    },
+                                                    "cumulative_cardinality": 587176323,
+                                                    "operator_type": "PROJECTION",
+                                                    "operator_cardinality": 81493235,
+                                                    "cumulative_rows_scanned": 1071716992,
+                                                    "operator_rows_scanned": 0,
+                                                    "operator_timing": 3.1600668459999985,
+                                                    "children": [
+                                                        {
+                                                            "total_bytes_written": 0,
+                                                            "total_bytes_read": 0,
+                                                            "result_set_size": 1955837640,
+                                                            "operator_name": "PROJECTION",
+                                                            "cpu_time": 0.804010579,
+                                                            "extra_info": {
+                                                                "Projections": [
+                                                                    "__internal_compress_string_uhugeint(#0)",
+                                                                    "#1"
+                                                                ],
+                                                                "Estimated Cardinality": "26792924"
+                                                            },
+                                                            "cumulative_cardinality": 505683088,
+                                                            "operator_type": "PROJECTION",
+                                                            "operator_cardinality": 81493235,
+                                                            "cumulative_rows_scanned": 1071716992,
+                                                            "operator_rows_scanned": 0,
+                                                            "operator_timing": 0.020457659999999978,
+                                                            "children": [
+                                                                {
+                                                                    "total_bytes_written": 0,
+                                                                    "total_bytes_read": 0,
+                                                                    "result_set_size": 0,
+                                                                    "operator_name": "UNION",
+                                                                    "cpu_time": 0.783552919,
+                                                                    "extra_info": {},
+                                                                    "cumulative_cardinality": 424189853,
+                                                                    "operator_type": "UNION",
+                                                                    "operator_cardinality": 81493235,
+                                                                    "cumulative_rows_scanned": 1071716992,
+                                                                    "operator_rows_scanned": 0,
+                                                                    "operator_timing": 0.0,
+                                                                    "children": [
+                                                                        {
+                                                                            "total_bytes_written": 0,
+                                                                            "total_bytes_read": 0,
+                                                                            "result_set_size": 0,
+                                                                            "operator_name": "UNION",
+                                                                            "cpu_time": 0.5846564369999999,
+                                                                            "extra_info": {},
+                                                                            "cumulative_cardinality": 279467622,
+                                                                            "operator_type": "UNION",
+                                                                            "operator_cardinality": 49878737,
+                                                                            "cumulative_rows_scanned": 711837224,
+                                                                            "operator_rows_scanned": 0,
+                                                                            "operator_timing": 0.0,
+                                                                            "children": [
+                                                                                {
+                                                                                    "total_bytes_written": 0,
+                                                                                    "total_bytes_read": 0,
+                                                                                    "result_set_size": 0,
+                                                                                    "operator_name": "UNION",
+                                                                                    "cpu_time": 0.4930173009999999,
+                                                                                    "extra_info": {},
+                                                                                    "cumulative_cardinality": 221993871,
+                                                                                    "operator_type": "UNION",
+                                                                                    "operator_cardinality": 46081230,
+                                                                                    "cumulative_rows_scanned": 551837168,
+                                                                                    "operator_rows_scanned": 0,
+                                                                                    "operator_timing": 0.0,
+                                                                                    "children": [
+                                                                                        {
+                                                                                            "total_bytes_written": 0,
+                                                                                            "total_bytes_read": 0,
+                                                                                            "result_set_size": 0,
+                                                                                            "operator_name": "UNION",
+                                                                                            "cpu_time": 0.4704784489999999,
+                                                                                            "extra_info": {},
+                                                                                            "cumulative_cardinality": 173950359,
+                                                                                            "operator_type": "UNION",
+                                                                                            "operator_cardinality": 45100089,
+                                                                                            "cumulative_rows_scanned": 520000000,
+                                                                                            "operator_rows_scanned": 0,
+                                                                                            "operator_timing": 0.0,
+                                                                                            "children": [
+                                                                                                {
+                                                                                                    "total_bytes_written": 0,
+                                                                                                    "total_bytes_read": 0,
+                                                                                                    "result_set_size": 0,
+                                                                                                    "operator_name": "UNION",
+                                                                                                    "cpu_time": 0.26353482699999986,
+                                                                                                    "extra_info": {},
+                                                                                                    "cumulative_cardinality": 115950276,
+                                                                                                    "operator_type": "UNION",
+                                                                                                    "operator_cardinality": 38650092,
+                                                                                                    "cumulative_rows_scanned": 440000000,
+                                                                                                    "operator_rows_scanned": 0,
+                                                                                                    "operator_timing": 0.0,
+                                                                                                    "children": [
+                                                                                                        {
+                                                                                                            "total_bytes_written": 0,
+                                                                                                            "total_bytes_read": 0,
+                                                                                                            "result_set_size": 758790672,
+                                                                                                            "operator_name": "PROJECTION",
+                                                                                                            "cpu_time": 0.22020269599999984,
+                                                                                                            "extra_info": {
+                                                                                                                "Projections": [
+                                                                                                                    "event",
+                                                                                                                    "date"
+                                                                                                                ],
+                                                                                                                "Estimated Cardinality": "9000000"
+                                                                                                            },
+                                                                                                            "cumulative_cardinality": 63232556,
+                                                                                                            "operator_type": "PROJECTION",
+                                                                                                            "operator_cardinality": 31616278,
+                                                                                                            "cumulative_rows_scanned": 360000000,
+                                                                                                            "operator_rows_scanned": 0,
+                                                                                                            "operator_timing": 0.006911873000000005,
+                                                                                                            "children": [
+                                                                                                                {
+                                                                                                                    "total_bytes_written": 0,
+                                                                                                                    "total_bytes_read": 0,
+                                                                                                                    "result_set_size": 252930224,
+                                                                                                                    "operator_name": "SEQ_SCAN ",
+                                                                                                                    "cpu_time": 0.21329082299999982,
+                                                                                                                    "extra_info": {
+                                                                                                                        "Table": "commit",
+                                                                                                                        "Type": "Sequential Scan",
+                                                                                                                        "Projections": "created_at",
+                                                                                                                        "Filters": "created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP",
+                                                                                                                        "Estimated Cardinality": "9000000"
+                                                                                                                    },
+                                                                                                                    "cumulative_cardinality": 31616278,
+                                                                                                                    "operator_type": "TABLE_SCAN",
+                                                                                                                    "operator_cardinality": 31616278,
+                                                                                                                    "cumulative_rows_scanned": 360000000,
+                                                                                                                    "operator_rows_scanned": 360000000,
+                                                                                                                    "operator_timing": 0.21329082299999982,
+                                                                                                                    "children": []
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "total_bytes_written": 0,
+                                                                                                            "total_bytes_read": 0,
+                                                                                                            "result_set_size": 168811536,
+                                                                                                            "operator_name": "PROJECTION",
+                                                                                                            "cpu_time": 0.043332130999999996,
+                                                                                                            "extra_info": {
+                                                                                                                "Projections": [
+                                                                                                                    "'ticket_opened'",
+                                                                                                                    "opened_at"
+                                                                                                                ],
+                                                                                                                "Estimated Cardinality": "2000000"
+                                                                                                            },
+                                                                                                            "cumulative_cardinality": 14067628,
+                                                                                                            "operator_type": "PROJECTION",
+                                                                                                            "operator_cardinality": 7033814,
+                                                                                                            "cumulative_rows_scanned": 80000000,
+                                                                                                            "operator_rows_scanned": 0,
+                                                                                                            "operator_timing": 0.0024829280000000006,
+                                                                                                            "children": [
+                                                                                                                {
+                                                                                                                    "total_bytes_written": 0,
+                                                                                                                    "total_bytes_read": 0,
+                                                                                                                    "result_set_size": 56270512,
+                                                                                                                    "operator_name": "SEQ_SCAN ",
+                                                                                                                    "cpu_time": 0.040849202999999994,
+                                                                                                                    "extra_info": {
+                                                                                                                        "Table": "ticket",
+                                                                                                                        "Type": "Sequential Scan",
+                                                                                                                        "Projections": "opened_at",
+                                                                                                                        "Filters": "opened_at>='2022-01-01 00:00:00'::TIMESTAMP AND opened_at<='2025-01-01 00:00:00'::TIMESTAMP",
+                                                                                                                        "Estimated Cardinality": "2000000"
+                                                                                                                    },
+                                                                                                                    "cumulative_cardinality": 7033814,
+                                                                                                                    "operator_type": "TABLE_SCAN",
+                                                                                                                    "operator_cardinality": 7033814,
+                                                                                                                    "cumulative_rows_scanned": 80000000,
+                                                                                                                    "operator_rows_scanned": 80000000,
+                                                                                                                    "operator_timing": 0.040849202999999994,
+                                                                                                                    "children": []
+                                                                                                                }
+                                                                                                            ]
+                                                                                                        }
+                                                                                                    ]
+                                                                                                },
+                                                                                                {
+                                                                                                    "total_bytes_written": 0,
+                                                                                                    "total_bytes_read": 0,
+                                                                                                    "result_set_size": 154799928,
+                                                                                                    "operator_name": "PROJECTION",
+                                                                                                    "cpu_time": 0.20694362200000005,
+                                                                                                    "extra_info": {
+                                                                                                        "Projections": [
+                                                                                                            "'ticket_closed'",
+                                                                                                            "closed_at"
+                                                                                                        ],
+                                                                                                        "Estimated Cardinality": "2000000"
+                                                                                                    },
+                                                                                                    "cumulative_cardinality": 12899994,
+                                                                                                    "operator_type": "PROJECTION",
+                                                                                                    "operator_cardinality": 6449997,
+                                                                                                    "cumulative_rows_scanned": 80000000,
+                                                                                                    "operator_rows_scanned": 0,
+                                                                                                    "operator_timing": 0.0041381809999999995,
+                                                                                                    "children": [
+                                                                                                        {
+                                                                                                            "total_bytes_written": 0,
+                                                                                                            "total_bytes_read": 0,
+                                                                                                            "result_set_size": 51599976,
+                                                                                                            "operator_name": "SEQ_SCAN ",
+                                                                                                            "cpu_time": 0.20280544100000006,
+                                                                                                            "extra_info": {
+                                                                                                                "Table": "ticket",
+                                                                                                                "Type": "Sequential Scan",
+                                                                                                                "Projections": "closed_at",
+                                                                                                                "Filters": "closed_at>='2022-01-01 00:00:00'::TIMESTAMP AND closed_at<='2025-01-01 00:00:00'::TIMESTAMP AND (closed_at IS NOT NULL)",
+                                                                                                                "Estimated Cardinality": "2000000"
+                                                                                                            },
+                                                                                                            "cumulative_cardinality": 6449997,
+                                                                                                            "operator_type": "TABLE_SCAN",
+                                                                                                            "operator_cardinality": 6449997,
+                                                                                                            "cumulative_rows_scanned": 80000000,
+                                                                                                            "operator_rows_scanned": 80000000,
+                                                                                                            "operator_timing": 0.20280544100000006,
+                                                                                                            "children": []
+                                                                                                        }
+                                                                                                    ]
+                                                                                                }
+                                                                                            ]
+                                                                                        },
+                                                                                        {
+                                                                                            "total_bytes_written": 0,
+                                                                                            "total_bytes_read": 0,
+                                                                                            "result_set_size": 23547384,
+                                                                                            "operator_name": "PROJECTION",
+                                                                                            "cpu_time": 0.022538852000000005,
+                                                                                            "extra_info": {
+                                                                                                "Projections": [
+                                                                                                    "'repository'",
+                                                                                                    "created_at"
+                                                                                                ],
+                                                                                                "Estimated Cardinality": "795929"
+                                                                                            },
+                                                                                            "cumulative_cardinality": 1962282,
+                                                                                            "operator_type": "PROJECTION",
+                                                                                            "operator_cardinality": 981141,
+                                                                                            "cumulative_rows_scanned": 31837168,
+                                                                                            "operator_rows_scanned": 0,
+                                                                                            "operator_timing": 0.000260663,
+                                                                                            "children": [
+                                                                                                {
+                                                                                                    "total_bytes_written": 0,
+                                                                                                    "total_bytes_read": 0,
+                                                                                                    "result_set_size": 7849128,
+                                                                                                    "operator_name": "SEQ_SCAN ",
+                                                                                                    "cpu_time": 0.022278189000000004,
+                                                                                                    "extra_info": {
+                                                                                                        "Table": "repository",
+                                                                                                        "Type": "Sequential Scan",
+                                                                                                        "Projections": "created_at",
+                                                                                                        "Filters": "created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP",
+                                                                                                        "Estimated Cardinality": "795929"
+                                                                                                    },
+                                                                                                    "cumulative_cardinality": 981141,
+                                                                                                    "operator_type": "TABLE_SCAN",
+                                                                                                    "operator_cardinality": 981141,
+                                                                                                    "cumulative_rows_scanned": 31837168,
+                                                                                                    "operator_rows_scanned": 31837168,
+                                                                                                    "operator_timing": 0.022278189000000004,
+                                                                                                    "children": []
+                                                                                                }
+                                                                                            ]
+                                                                                        }
+                                                                                    ]
+                                                                                },
+                                                                                {
+                                                                                    "total_bytes_written": 0,
+                                                                                    "total_bytes_read": 0,
+                                                                                    "result_set_size": 91140168,
+                                                                                    "operator_name": "PROJECTION",
+                                                                                    "cpu_time": 0.09163913600000001,
+                                                                                    "extra_info": {
+                                                                                        "Projections": [
+                                                                                            "'user'",
+                                                                                            "created_at"
+                                                                                        ],
+                                                                                        "Estimated Cardinality": "4000001"
+                                                                                    },
+                                                                                    "cumulative_cardinality": 7595014,
+                                                                                    "operator_type": "PROJECTION",
+                                                                                    "operator_cardinality": 3797507,
+                                                                                    "cumulative_rows_scanned": 160000056,
+                                                                                    "operator_rows_scanned": 0,
+                                                                                    "operator_timing": 0.0009005360000000002,
+                                                                                    "children": [
+                                                                                        {
+                                                                                            "total_bytes_written": 0,
+                                                                                            "total_bytes_read": 0,
+                                                                                            "result_set_size": 30380056,
+                                                                                            "operator_name": "SEQ_SCAN ",
+                                                                                            "cpu_time": 0.09073860000000002,
+                                                                                            "extra_info": {
+                                                                                                "Table": "users",
+                                                                                                "Type": "Sequential Scan",
+                                                                                                "Projections": "created_at",
+                                                                                                "Filters": "created_at>='2022-01-01 00:00:00'::TIMESTAMP AND created_at<='2025-01-01 00:00:00'::TIMESTAMP",
+                                                                                                "Estimated Cardinality": "4000001"
+                                                                                            },
+                                                                                            "cumulative_cardinality": 3797507,
+                                                                                            "operator_type": "TABLE_SCAN",
+                                                                                            "operator_cardinality": 3797507,
+                                                                                            "cumulative_rows_scanned": 160000056,
+                                                                                            "operator_rows_scanned": 160000056,
+                                                                                            "operator_timing": 0.09073860000000002,
+                                                                                            "children": []
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        {
+                                                                            "total_bytes_written": 0,
+                                                                            "total_bytes_read": 0,
+                                                                            "result_set_size": 758747952,
+                                                                            "operator_name": "PROJECTION",
+                                                                            "cpu_time": 0.19889648200000012,
+                                                                            "extra_info": {
+                                                                                "Projections": [
+                                                                                    "'star'",
+                                                                                    "starred_at"
+                                                                                ],
+                                                                                "Estimated Cardinality": "8996994"
+                                                                            },
+                                                                            "cumulative_cardinality": 63228996,
+                                                                            "operator_type": "PROJECTION",
+                                                                            "operator_cardinality": 31614498,
+                                                                            "cumulative_rows_scanned": 359879768,
+                                                                            "operator_rows_scanned": 0,
+                                                                            "operator_timing": 0.006844786000000008,
+                                                                            "children": [
+                                                                                {
+                                                                                    "total_bytes_written": 0,
+                                                                                    "total_bytes_read": 0,
+                                                                                    "result_set_size": 252915984,
+                                                                                    "operator_name": "SEQ_SCAN ",
+                                                                                    "cpu_time": 0.1920516960000001,
+                                                                                    "extra_info": {
+                                                                                        "Table": "star",
+                                                                                        "Type": "Sequential Scan",
+                                                                                        "Projections": "starred_at",
+                                                                                        "Filters": "starred_at>='2022-01-01 00:00:00'::TIMESTAMP AND starred_at<='2025-01-01 00:00:00'::TIMESTAMP",
+                                                                                        "Estimated Cardinality": "8996994"
+                                                                                    },
+                                                                                    "cumulative_cardinality": 31614498,
+                                                                                    "operator_type": "TABLE_SCAN",
+                                                                                    "operator_cardinality": 31614498,
+                                                                                    "cumulative_rows_scanned": 359879768,
+                                                                                    "operator_rows_scanned": 359879768,
+                                                                                    "operator_timing": 0.1920516960000001,
+                                                                                    "children": []
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
